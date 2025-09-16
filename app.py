@@ -1,4 +1,5 @@
 import json
+import getpass
 import psycopg2
 from psycopg2 import Error
 
@@ -8,7 +9,7 @@ def main():
     
     print("Подключение к PostgreSQL")
     username = input("Введите логин: ")
-    password = input("Введите пароль: ")
+    password = getpass.getpass("Введите пароль: ")
     
     connection_params = {
         'host': config.get('host'),
@@ -20,7 +21,6 @@ def main():
         'options': config.get('options', '')
     }
     
-
     connection = None
     try:
         connection = psycopg2.connect(**connection_params)
